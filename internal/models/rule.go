@@ -44,6 +44,9 @@ type AlertRule struct {
 
 	ElasticSearchConfig ElasticSearchConfig `json:"elasticSearchConfig" gorm:"elasticSearchConfig;serializer:json"`
 
+	// InSQL
+	InSQLConfig InSQLRuleConfig `json:"insqlConfig" gorm:"insqlConfig;serializer:json"`
+
 	LogEvalCondition string `json:"logEvalCondition" gorm:"logEvalCondition;serializer:json"`
 
 	FaultCenterId string `json:"faultCenterId"`
@@ -118,6 +121,15 @@ type Rules struct {
 	ForDuration int64  `json:"forDuration"`
 	Severity    string `json:"severity"`
 	Expr        string `json:"expr"`
+}
+
+// InSQLRuleConfig InSQL 数据源告警规则配置。
+// DebounceCount 为连续命中触发阈值，PollInterval 预留给后续轮询调度使用。
+type InSQLRuleConfig struct {
+	TagName       string  `json:"tagName"`
+	PollInterval  int     `json:"pollInterval"`
+	DebounceCount int     `json:"debounceCount"`
+	Rules         []Rules `json:"rules"`
 }
 
 type EffectiveTime struct {

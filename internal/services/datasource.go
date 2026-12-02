@@ -45,6 +45,7 @@ func (ds datasourceService) Create(req interface{}) (interface{}, interface{}) {
 		DsAliCloudConfig: dataSource.DsAliCloudConfig,
 		AWSCloudWatch:    dataSource.AWSCloudWatch,
 		ClickHouseConfig: dataSource.ClickHouseConfig,
+		InSQLConfig:      dataSource.InSQLConfig,
 		Description:      dataSource.Description,
 		KubeConfig:       dataSource.KubeConfig,
 		UpdateBy:         dataSource.UpdateBy,
@@ -80,6 +81,7 @@ func (ds datasourceService) Update(req interface{}) (interface{}, interface{}) {
 		DsAliCloudConfig: dataSource.DsAliCloudConfig,
 		AWSCloudWatch:    dataSource.AWSCloudWatch,
 		ClickHouseConfig: dataSource.ClickHouseConfig,
+		InSQLConfig:      dataSource.InSQLConfig,
 		Description:      dataSource.Description,
 		KubeConfig:       dataSource.KubeConfig,
 		UpdateBy:         dataSource.UpdateBy,
@@ -161,6 +163,8 @@ func (ds datasourceService) WithAddClientToProviderPools(datasource models.Alert
 		cli, err = provider.NewAWSCredentialCfg(datasource.AWSCloudWatch.Region, datasource.AWSCloudWatch.AccessKey, datasource.AWSCloudWatch.SecretKey, datasource.Labels)
 	case "ClickHouse":
 		cli, err = provider.NewClickHouseClient(ctx.Ctx, datasource)
+	case provider.InSQLDsProvider:
+		cli, err = provider.NewInSQLClient(datasource)
 	}
 
 	if err != nil {

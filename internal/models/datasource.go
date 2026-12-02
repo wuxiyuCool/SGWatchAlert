@@ -12,6 +12,7 @@ type AlertDataSource struct {
 	DsAliCloudConfig DsAliCloudConfig       `json:"dsAliCloudConfig" gorm:"dsAliCloudConfig;serializer:json"`
 	AWSCloudWatch    AWSCloudWatch          `json:"awsCloudwatch" gorm:"awsCloudwatch;serializer:json"`
 	ClickHouseConfig DsClickHouseConfig     `json:"clickhouseConfig" gorm:"clickhouseConfig;serializer:json"`
+	InSQLConfig      DsInSQLConfig          `json:"insqlConfig" gorm:"insqlConfig;serializer:json"`
 	Description      string                 `json:"description"`
 	KubeConfig       string                 `json:"kubeConfig"`
 	UpdateBy         string                 `json:"updateBy"`
@@ -39,6 +40,16 @@ type DsClickHouseConfig struct {
 	Addr    string `json:"Addr"`
 	Timeout int64  `json:"Timeout"`
 	TLS     bool   `json:"tls"`
+}
+
+type DsInSQLConfig struct {
+	Addr         string `json:"addr"`
+	Database     string `json:"database"`
+	User         string `json:"user"`
+	Password     string `json:"password"`
+	TagName      string `json:"tagName"`
+	PollInterval int    `json:"pollInterval"`
+	Timeout      int    `json:"timeout"`
 }
 
 type DsAliCloudConfig struct {

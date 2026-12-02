@@ -23,6 +23,7 @@ type RequestRuleCreate struct {
 	CloudWatchConfig     models.CloudWatchConfig    `json:"cloudwatchConfig"`
 	KubernetesConfig     models.KubernetesConfig    `json:"kubernetesConfig"`
 	ElasticSearchConfig  models.ElasticSearchConfig `json:"elasticSearchConfig"`
+	InSQLConfig          models.InSQLRuleConfig     `json:"insqlConfig"`
 	LogEvalCondition     string                     `json:"logEvalCondition"`
 	FaultCenterId        string                     `json:"faultCenterId"`
 	UpdateBy             string                     `json:"updateBy"`
@@ -59,6 +60,7 @@ type RequestRuleUpdate struct {
 	CloudWatchConfig     models.CloudWatchConfig    `json:"cloudwatchConfig"`
 	KubernetesConfig     models.KubernetesConfig    `json:"kubernetesConfig"`
 	ElasticSearchConfig  models.ElasticSearchConfig `json:"elasticSearchConfig"`
+	InSQLConfig          models.InSQLRuleConfig     `json:"insqlConfig"`
 	LogEvalCondition     string                     `json:"logEvalCondition"`
 	FaultCenterId        string                     `json:"faultCenterId"`
 	UpdateBy             string                     `json:"updateBy"`

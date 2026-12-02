@@ -29,6 +29,7 @@ const (
 	DatasourceTypeSkyWalking      = "SkyWalking"
 	DatasourceTypeCloudWatch      = "CloudWatch"
 	DatasourceTypeKubernetesEvent = "KubernetesEvent"
+	DatasourceTypeInSQL           = "InSQL"
 
 	// 默认恢复等待时间
 	DefaultRecoverWaitTime = 1
@@ -49,6 +50,7 @@ var datasourceHandlers = map[string]func(*ctx.Context, string, string, models.Al
 	DatasourceTypeSkyWalking:      traces,
 	DatasourceTypeCloudWatch:      cloudWatch,
 	DatasourceTypeKubernetesEvent: kubernetesEvent,
+	DatasourceTypeInSQL:           insql,
 }
 
 type (
